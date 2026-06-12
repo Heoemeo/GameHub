@@ -1,0 +1,287 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+
+.navbar {
+  @include flex(row, space-between, center);
+  background: $primary;
+  border-bottom: 4px solid $ink;
+  padding: 0.85rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  .brand {
+    @include flex(row, flex-start, center, 0.5rem);
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #fff;
+    text-shadow: 2px 2px 0 $ink;
+
+    &:hover { text-decoration: none; }
+
+    .logo {
+      font-size: 1.6rem;
+    }
+  }
+
+  .nav-links {
+    @include flex(row, flex-end, center, 1rem);
+
+    a {
+      color: #fff;
+      font-weight: 800;
+      padding: 0.3rem 0.7rem;
+      border-radius: $radius-sm;
+      border: 2px solid transparent;
+
+      &.active {
+        background: $accent;
+        color: $ink;
+        border-color: $ink;
+        box-shadow: $shadow-sm;
+      }
+
+      &:hover {
+        text-decoration: none;
+        border-color: $ink;
+      }
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid $ink;
+      box-shadow: $shadow-sm;
+    }
+  }
+}
+
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: $gap;
+  margin-top: 1.5rem;
+}
+
+.game-card {
+  @include card(0);
+  overflow: hidden;
+  display: block;
+  color: $ink;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+
+  &:hover {
+    transform: translate(-2px, -2px) rotate(-0.4deg);
+    box-shadow: 9px 9px 0 rgba($ink, 0.9);
+    text-decoration: none;
+  }
+
+  .thumb {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    background: $surface-light;
+    border-bottom: 3px solid $ink;
+  }
+
+  .info {
+    padding: 0.9rem;
+
+    .title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+      @include flex(row);
+      min-height: 2.6em;
+    }
+
+    .prices {
+      @include flex(row, flex-start, center, 0.5rem);
+
+      .sale {
+        color: $primary;
+        font-weight: 900;
+        font-size: 1.2rem;
+      }
+
+      .normal {
+        color: $text-muted;
+        text-decoration: line-through;
+        font-size: 0.85rem;
+      }
+
+      .savings {
+        margin-left: auto;
+        background: $accent;
+        color: $ink;
+        border: 2px solid $ink;
+        font-size: 0.75rem;
+        font-weight: 900;
+        padding: 0.1rem 0.45rem;
+        border-radius: 6px;
+      }
+    }
+  }
+}
+
+// ---- Search / filter toolbar ----
+.toolbar {
+  @include flex(row, flex-start, flex-end, $gap);
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  @include card(1rem);
+  background: $surface-light;
+
+  .field {
+    @include flex(column);
+
+    input, select {
+      min-width: 210px;
+    }
+  }
+}
+
+// ---- Hero / greeting ----
+.hero {
+  @include card(2rem);
+  background: $accent-2;
+  color: #fff;
+  margin-bottom: 1.75rem;
+  position: relative;
+  overflow: hidden;
+
+  h1 {
+    font-size: 2.6rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 3px 3px 0 $ink;
+  }
+
+  p {
+    font-weight: 600;
+    max-width: 60ch;
+  }
+
+  a {
+    color: $accent;
+  }
+}
+
+
+.game-detail {
+  .header {
+    @include flex(row, flex-start, flex-start, 1.75rem);
+    flex-wrap: wrap;
+    margin-top: 1rem;
+
+    img {
+      width: 280px;
+      border-radius: $radius;
+      border: 3px solid $ink;
+      box-shadow: $shadow;
+    }
+
+    .meta {
+      flex: 1;
+      min-width: 260px;
+
+      h1 {
+        margin-bottom: 0.75rem;
+      }
+    }
+  }
+
+  .deals-list {
+    margin-top: 0.75rem;
+    list-style: none;
+
+    li {
+      @include flex(row, space-between, center);
+      @include card(0.85rem 1rem);
+      box-shadow: $shadow-sm;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+  }
+}
+
+
+.reviews {
+  margin-top: 2.5rem;
+
+  h2 { margin-bottom: 1rem; }
+
+  .review {
+    @include card(1.1rem);
+    box-shadow: $shadow-sm;
+    margin-bottom: 0.85rem;
+
+    .stars {
+      color: $accent;
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      -webkit-text-stroke: 1px $ink;
+    }
+
+    .review-body {
+      margin: 0.5rem 0;
+      font-weight: 500;
+    }
+
+    .review-actions {
+      @include flex(row, flex-start, center, 0.5rem);
+      margin-top: 0.6rem;
+    }
+  }
+
+  .review-form {
+    @include card(1.25rem);
+    background: $surface-light;
+    margin-bottom: 1.25rem;
+
+    .form-row {
+      margin-bottom: 0.9rem;
+    }
+
+    textarea {
+      width: 100%;
+      resize: vertical;
+    }
+  }
+}
+
+
+.profile-form {
+  @include card(1.75rem);
+  max-width: 500px;
+
+  .form-row {
+    margin-bottom: 1.1rem;
+  }
+
+  .avatar-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid $ink;
+    box-shadow: $shadow-sm;
+    margin-bottom: 0.6rem;
+  }
+}
+
+
+.empty,
+.loading,
+.error {
+  text-align: center;
+  color: $text-muted;
+  font-weight: 700;
+  padding: 3rem 1rem;
+}
+
+.error { color: $danger; }

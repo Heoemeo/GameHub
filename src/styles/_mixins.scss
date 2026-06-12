@@ -1,0 +1,50 @@
+@use 'variables' as *;
+
+
+@mixin flex($dir: row, $justify: flex-start, $align: stretch, $gap: 0) {
+  display: flex;
+  flex-direction: $dir;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+
+
+@mixin card($pad: 1.25rem) {
+  background: $surface;
+  border: 3px solid $ink;
+  border-radius: $radius;
+  padding: $pad;
+  box-shadow: $shadow;
+}
+
+@mixin button($bg: $primary, $fg: #fff) {
+  background: $bg;
+  color: $fg;
+  border: 3px solid $ink;
+  border-radius: $radius-sm;
+  padding: 0.6rem 1.2rem;
+  font-family: $font;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: $shadow-sm;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+
+  &:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 rgba($ink, 0.85);
+  }
+
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 rgba($ink, 0.85);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: $shadow-sm;
+    transform: none;
+  }
+}

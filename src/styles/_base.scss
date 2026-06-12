@@ -1,0 +1,75 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: $bg;
+  background-image:
+    radial-gradient(rgba($ink, 0.06) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  color: $text;
+  font-family: $font;
+  line-height: 1.55;
+}
+
+a {
+  color: $accent-2;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}
+
+h1, h2, h3 {
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+h1 { font-size: 2.2rem; }
+
+.container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 4rem;
+}
+
+input, select, textarea {
+  background: $surface-light;
+  border: 3px solid $ink;
+  border-radius: $radius-sm;
+  color: $text;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  font-weight: 600;
+
+  &:focus {
+    outline: none;
+    box-shadow: $shadow-sm;
+  }
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: $ink;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.btn {
+  @include button;
+}
+
+.btn-secondary {
+  @include button($accent, $ink);
+}
